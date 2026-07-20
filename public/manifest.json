@@ -1,0 +1,18 @@
+{
+  "name": "MOOZ FIFA 2026",
+  "short_name": "MOOZ FIFA",
+  "description": "2026 World Cup Prediction League",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07080f",
+  "theme_color": "#07080f",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

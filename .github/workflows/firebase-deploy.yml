@@ -1,0 +1,37 @@
+name: Deploy to Firebase
+
+on:
+  push:
+    branches:
+      - main
+  # Manual re-deploy of whatever main currently is (e.g. after a race).
+  workflow_dispatch:
+
+# Deploys must never race: two near-simultaneous merges once ran in
+# parallel and the OLDER commit's deploy finished last, shipping stale
+# code to production. Queue them instead (never cancel a deploy mid-run).
+concurrency:
+  group: firebase-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install functions dependencies
+        working-directory: functions
+        run: npm ci
+
+      - name: Deploy to Firebase
+        uses: w9jds/firebase-action@v13.16.0
+        with:
+          args: deploy --only hosting,functions,firestore:rules
+        env:
+          GCP_SA_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          PROJECT_ID: YOUR_PROJECT_ID

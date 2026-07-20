@@ -1,0 +1,162 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Super admin: fixed bootstrap account that can always administer and
+    // is the only one allowed to grant/revoke admin (via setPlayerRole CF).
+    function isSuperAdmin() {
+      return request.auth != null && request.auth.token.email == "admin@example.com";
+    }
+
+    // Admin: role field on the player doc, settable only by the
+    // setPlayerRole Cloud Function (Admin SDK bypasses these rules).
+    function isAdmin() {
+      return isSuperAdmin() ||
+        (request.auth != null &&
+         get(/databases/$(database)/documents/players/$(request.auth.uid)).data.role == 'admin');
+    }
+
+    function isLoggedIn() {
+      return request.auth != null;
+    }
+
+    // Players
+    match /players/{uid} {
+      allow read: if isLoggedIn();
+      allow create: if isLoggedIn() && request.auth.uid == uid
+        && !request.resource.data.keys().hasAny(['role']);
+      // role is locked from ALL client writes — only the setPlayerRole
+      // Cloud Function (Admin SDK) may change it. paymentStatus stays
+      // admin-controlled; players may edit their other profile fields.
+      allow update: if !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role'])
+        && (isAdmin() ||
+            (request.auth.uid == uid &&
+             !request.resource.data.diff(resource.data).affectedKeys().hasAny(['paymentStatus'])));
+      allow delete: if isAdmin();
+    }
+
+    // Results — admin writes manually; Cloud Function uses Admin SDK (bypasses rules)
+    match /results/{matchId} {
+      allow read: if isLoggedIn();
+      allow write: if isAdmin();
+    }
+
+    // Overrides — admin grants/edits; the player can delete their own once
+    // it's been used (digSavePick consumes it after a successful save).
+    match /overrides/{overrideId} {
+      allow read: if isLoggedIn();
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin() || (isLoggedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    // Server-side lock enforcement. meta/lockTimes maps matchId -> lock
+    // timestamp (kickoff - 30min, LOCK_HOURS), written by the ensureLockTimes
+    // Cloud Function. Fails OPEN if the doc/field is missing so a fresh deploy
+    // doesn't block all picks before the function first runs.
+    function matchUnlocked(matchId) {
+      return !exists(/databases/$(database)/documents/meta/lockTimes)
+        || !(matchId in get(/databases/$(database)/documents/meta/lockTimes).data)
+        || request.time < get(/databases/$(database)/documents/meta/lockTimes).data[matchId];
+    }
+
+    // A locked match can still be edited if the admin granted this player
+    // a one-time override (consumed by the client after a successful save).
+    function canEditPick(matchId) {
+      return matchUnlocked(matchId)
+        || exists(/databases/$(database)/documents/overrides/$(request.auth.uid + '_' + matchId));
+    }
+
+    // Admins may fix a pick only until KICKOFF. lockTimes stores kickoff -
+    // 30min (LOCK_HOURS), so kickoff = lock + 1,800,000 ms. Fails OPEN if the
+    // lock data is missing (mirrors matchUnlocked), so a fresh deploy never
+    // blocks admin edits unexpectedly.
+    function beforeKickoff(matchId) {
+      return !exists(/databases/$(database)/documents/meta/lockTimes)
+        || !(matchId in get(/databases/$(database)/documents/meta/lockTimes).data)
+        || request.time.toMillis()
+           < get(/databases/$(database)/documents/meta/lockTimes).data[matchId].toMillis() + 1800000;
+    }
+
+    // Per-player predictions (collections named like "predictions_<uid>")
+    match /{predCollection}/{matchId} {
+      allow read: if isLoggedIn() && predCollection.matches('predictions_.+');
+      // Players can write their own picks until the match locks (or with an
+      // override); admins can additionally enter or fix any player's pick up
+      // until kickoff (e.g. filling in a missed pick after lock) — but not once
+      // the match has started.
+      allow create, update: if isLoggedIn() && predCollection.matches('predictions_.+')
+        && ((isAdmin() && beforeKickoff(matchId)) ||
+            (predCollection == 'predictions_' + request.auth.uid && canEditPick(matchId)))
+        && request.resource.data.s1 is int && request.resource.data.s1 >= 0 && request.resource.data.s1 <= 20
+        && request.resource.data.s2 is int && request.resource.data.s2 >= 0 && request.resource.data.s2 <= 20;
+      allow delete: if isLoggedIn() && predCollection.matches('predictions_.+')
+        && ((isAdmin() && beforeKickoff(matchId)) ||
+            (predCollection == 'predictions_' + request.auth.uid && canEditPick(matchId)));
+    }
+
+    // ── BRACKET LEAGUE ──
+    // One doc per player at bracketPicks/{uid}. The lock is enforced via
+    // meta/bracketConfig ({ enabled, lockAt, lockMatchId, revealAfterLock }),
+    // which the admin panel keeps synced to the earliest R16 kickoff.
+    // FAILS CLOSED: if bracketConfig is missing, all non-admin bracket
+    // writes are rejected (and picks stay private).
+    function bracketConfigExists() {
+      return exists(/databases/$(database)/documents/meta/bracketConfig);
+    }
+    function bracketConfig() {
+      return get(/databases/$(database)/documents/meta/bracketConfig).data;
+    }
+    function bracketOpen() {
+      return bracketConfigExists()
+        && bracketConfig().enabled == true
+        && request.time < bracketConfig().lockAt;
+    }
+    function bracketRevealed() {
+      return bracketConfigExists()
+        && bracketConfig().revealAfterLock == true
+        && request.time >= bracketConfig().lockAt;
+    }
+
+    match /bracketPicks/{uid} {
+      // Own bracket is always readable; everyone's brackets reveal after
+      // lock; admins can always read.
+      allow read: if isLoggedIn() &&
+        (request.auth.uid == uid || isAdmin() || bracketRevealed());
+      // Players may create/update ONLY their own bracket, and only before
+      // lock. Winner maps must be maps and the champion a string — full
+      // path validation happens client-side (rules can't read matches.json).
+      allow create, update: if isLoggedIn() &&
+        (isAdmin() ||
+          (request.auth.uid == uid && bracketOpen()))
+        && request.resource.data.r16Winners is map
+        && request.resource.data.qfWinners is map
+        && request.resource.data.sfWinners is map
+        && request.resource.data.champion is string;
+      allow delete: if isAdmin();
+    }
+
+    // Meta (sync status, resolved teams) — Cloud Function writes via Admin SDK
+    match /meta/{docId} {
+      allow read: if isLoggedIn();
+      allow write: if isAdmin();
+    }
+
+    // Resolved KO team names
+    match /resolvedTeams/{matchId} {
+      allow read: if isLoggedIn();
+      allow write: if isAdmin();
+    }
+
+    // Sync status — written by Cloud Functions via Admin SDK (bypasses rules)
+    // Client access restricted to admin only for observability
+    match /syncStatus/{matchId} {
+      allow read, write: if isAdmin();
+    }
+
+    // AI chat rate-limit counters — written only by the versusChat Cloud
+    // Function via Admin SDK (bypasses rules); clients never touch these.
+    match /aiChatUsage/{uid} {
+      allow read, write: if false;
+    }
+  }
+}

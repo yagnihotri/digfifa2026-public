@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#07080f"/>
+  <!-- Trophy cup -->
+  <g fill="#f0c93a">
+    <!-- Cup body -->
+    <path d="M176 120h160v140c0 55-40 100-80 115-40-15-80-60-80-115V120z"/>
+    <!-- Cup handles -->
+    <path d="M176 140c0 0-50 0-50 50s40 60 50 60V140z"/>
+    <path d="M336 140c0 0 50 0 50 50s-40 60-50 60V140z"/>
+    <!-- Stem -->
+    <rect x="236" y="375" width="40" height="50" rx="4"/>
+    <!-- Base -->
+    <rect x="176" y="420" width="160" height="28" rx="8"/>
+  </g>
+  <!-- Stars -->
+  <text x="256" y="108" text-anchor="middle" font-size="28" fill="#f0c93a">★ ★ ★</text>
+  <!-- 2026 text -->
+  <text x="256" y="470" text-anchor="middle" font-size="0" fill="#07080f">2026</text>
+</svg>

@@ -1,0 +1,33 @@
+name: CI
+
+# Runs on every PR targeting main, BEFORE the merge that triggers a deploy.
+# Goal: catch syntax/parse errors (like a duplicate declaration) so they can
+# never reach main, where firebase-deploy.yml would ship them to production.
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install functions dependencies
+        working-directory: functions
+        run: npm ci
+
+      - name: Syntax-check Cloud Functions
+        run: node -c functions/index.js
+
+      - name: Syntax-check client app (ESM)
+        run: npx --yes acorn@8 --ecma2022 --module public/app.js > /dev/null
+
+      - name: Validate shared/firebase JSON
+        run: |
+          node -e "require('./shared/matches.json'); require('./firebase.json'); JSON.parse(require('fs').readFileSync('.firebaserc','utf8')); console.log('JSON OK')"

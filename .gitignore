@@ -1,0 +1,23 @@
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Node / Functions
+functions/node_modules/
+node_modules/
+
+# Environment & secrets
+.env
+.env.local
+*.local
+serviceAccountKey.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

@@ -1,0 +1,834 @@
+[
+  {
+    "id": "m01",
+    "group": "A",
+    "team1": "Mexico",
+    "team2": "South Africa",
+    "date": "2026-06-11T19:00:00Z",
+    "officialMatchId": 1
+  },
+  {
+    "id": "m02",
+    "group": "A",
+    "team1": "Korea Republic",
+    "team2": "Czechia",
+    "date": "2026-06-12T02:00:00Z",
+    "officialMatchId": 2
+  },
+  {
+    "id": "m03",
+    "group": "A",
+    "team1": "Mexico",
+    "team2": "Korea Republic",
+    "date": "2026-06-19T01:00:00Z",
+    "officialMatchId": 3
+  },
+  {
+    "id": "m04",
+    "group": "A",
+    "team1": "South Africa",
+    "team2": "Czechia",
+    "date": "2026-06-18T16:00:00Z",
+    "officialMatchId": 4
+  },
+  {
+    "id": "m05",
+    "group": "B",
+    "team1": "Canada",
+    "team2": "Bosnia and Herzegovina",
+    "date": "2026-06-12T19:00:00Z",
+    "officialMatchId": 5
+  },
+  {
+    "id": "m06",
+    "group": "B",
+    "team1": "Qatar",
+    "team2": "Switzerland",
+    "date": "2026-06-13T19:00:00Z",
+    "officialMatchId": 6
+  },
+  {
+    "id": "m07",
+    "group": "B",
+    "team1": "Canada",
+    "team2": "Qatar",
+    "date": "2026-06-18T22:00:00Z",
+    "officialMatchId": 7
+  },
+  {
+    "id": "m08",
+    "group": "B",
+    "team1": "Bosnia and Herzegovina",
+    "team2": "Switzerland",
+    "date": "2026-06-18T19:00:00Z",
+    "officialMatchId": 8
+  },
+  {
+    "id": "m09",
+    "group": "C",
+    "team1": "Brazil",
+    "team2": "Morocco",
+    "date": "2026-06-13T22:00:00Z",
+    "officialMatchId": 9
+  },
+  {
+    "id": "m10",
+    "group": "C",
+    "team1": "Haiti",
+    "team2": "Scotland",
+    "date": "2026-06-14T01:00:00Z",
+    "officialMatchId": 10
+  },
+  {
+    "id": "m11",
+    "group": "C",
+    "team1": "Brazil",
+    "team2": "Haiti",
+    "date": "2026-06-20T00:30:00Z",
+    "officialMatchId": 11
+  },
+  {
+    "id": "m12",
+    "group": "C",
+    "team1": "Morocco",
+    "team2": "Scotland",
+    "date": "2026-06-19T22:00:00Z",
+    "officialMatchId": 12
+  },
+  {
+    "id": "m13",
+    "group": "D",
+    "team1": "USA",
+    "team2": "Paraguay",
+    "date": "2026-06-13T01:00:00Z",
+    "officialMatchId": 13
+  },
+  {
+    "id": "m14",
+    "group": "D",
+    "team1": "Australia",
+    "team2": "Turkey",
+    "date": "2026-06-14T04:00:00Z",
+    "officialMatchId": 14
+  },
+  {
+    "id": "m15",
+    "group": "D",
+    "team1": "USA",
+    "team2": "Australia",
+    "date": "2026-06-19T19:00:00Z",
+    "officialMatchId": 15
+  },
+  {
+    "id": "m16",
+    "group": "D",
+    "team1": "Paraguay",
+    "team2": "Turkey",
+    "date": "2026-06-20T03:00:00Z",
+    "officialMatchId": 16
+  },
+  {
+    "id": "m17",
+    "group": "E",
+    "team1": "Germany",
+    "team2": "Curacao",
+    "date": "2026-06-14T17:00:00Z",
+    "officialMatchId": 17
+  },
+  {
+    "id": "m18",
+    "group": "E",
+    "team1": "Cote d'Ivoire",
+    "team2": "Ecuador",
+    "date": "2026-06-14T23:00:00Z",
+    "officialMatchId": 18
+  },
+  {
+    "id": "m19",
+    "group": "E",
+    "team1": "Germany",
+    "team2": "Cote d'Ivoire",
+    "date": "2026-06-20T20:00:00Z",
+    "officialMatchId": 19
+  },
+  {
+    "id": "m20",
+    "group": "E",
+    "team1": "Curacao",
+    "team2": "Ecuador",
+    "date": "2026-06-21T00:00:00Z",
+    "officialMatchId": 20
+  },
+  {
+    "id": "m21",
+    "group": "F",
+    "team1": "Netherlands",
+    "team2": "Japan",
+    "date": "2026-06-14T20:00:00Z",
+    "officialMatchId": 21
+  },
+  {
+    "id": "m22",
+    "group": "F",
+    "team1": "Sweden",
+    "team2": "Tunisia",
+    "date": "2026-06-15T02:00:00Z",
+    "officialMatchId": 22
+  },
+  {
+    "id": "m23",
+    "group": "F",
+    "team1": "Netherlands",
+    "team2": "Sweden",
+    "date": "2026-06-20T17:00:00Z",
+    "officialMatchId": 23
+  },
+  {
+    "id": "m24",
+    "group": "F",
+    "team1": "Japan",
+    "team2": "Tunisia",
+    "date": "2026-06-21T04:00:00Z",
+    "officialMatchId": 24
+  },
+  {
+    "id": "m25",
+    "group": "G",
+    "team1": "Belgium",
+    "team2": "Egypt",
+    "date": "2026-06-15T19:00:00Z",
+    "officialMatchId": 25
+  },
+  {
+    "id": "m26",
+    "group": "G",
+    "team1": "IR Iran",
+    "team2": "New Zealand",
+    "date": "2026-06-16T01:00:00Z",
+    "officialMatchId": 26
+  },
+  {
+    "id": "m27",
+    "group": "G",
+    "team1": "Belgium",
+    "team2": "IR Iran",
+    "date": "2026-06-21T19:00:00Z",
+    "officialMatchId": 27
+  },
+  {
+    "id": "m28",
+    "group": "G",
+    "team1": "Egypt",
+    "team2": "New Zealand",
+    "date": "2026-06-22T01:00:00Z",
+    "officialMatchId": 28
+  },
+  {
+    "id": "m29",
+    "group": "H",
+    "team1": "Spain",
+    "team2": "Saudi Arabia",
+    "date": "2026-06-21T16:00:00Z",
+    "officialMatchId": 29
+  },
+  {
+    "id": "m30",
+    "group": "H",
+    "team1": "Cabo Verde",
+    "team2": "Uruguay",
+    "date": "2026-06-21T22:00:00Z",
+    "officialMatchId": 30
+  },
+  {
+    "id": "m31",
+    "group": "H",
+    "team1": "Spain",
+    "team2": "Cabo Verde",
+    "date": "2026-06-15T16:00:00Z",
+    "officialMatchId": 31
+  },
+  {
+    "id": "m32",
+    "group": "H",
+    "team1": "Saudi Arabia",
+    "team2": "Uruguay",
+    "date": "2026-06-15T22:00:00Z",
+    "officialMatchId": 32
+  },
+  {
+    "id": "m33",
+    "group": "I",
+    "team1": "France",
+    "team2": "Senegal",
+    "date": "2026-06-16T19:00:00Z",
+    "officialMatchId": 33
+  },
+  {
+    "id": "m34",
+    "group": "I",
+    "team1": "Iraq",
+    "team2": "Norway",
+    "date": "2026-06-16T22:00:00Z",
+    "officialMatchId": 34
+  },
+  {
+    "id": "m35",
+    "group": "I",
+    "team1": "France",
+    "team2": "Iraq",
+    "date": "2026-06-22T21:00:00Z",
+    "officialMatchId": 35
+  },
+  {
+    "id": "m36",
+    "group": "I",
+    "team1": "Senegal",
+    "team2": "Norway",
+    "date": "2026-06-23T00:00:00Z",
+    "officialMatchId": 36
+  },
+  {
+    "id": "m37",
+    "group": "J",
+    "team1": "Argentina",
+    "team2": "Algeria",
+    "date": "2026-06-17T01:00:00Z",
+    "officialMatchId": 37
+  },
+  {
+    "id": "m38",
+    "group": "J",
+    "team1": "Austria",
+    "team2": "Jordan",
+    "date": "2026-06-17T04:00:00Z",
+    "officialMatchId": 38
+  },
+  {
+    "id": "m39",
+    "group": "J",
+    "team1": "Argentina",
+    "team2": "Austria",
+    "date": "2026-06-22T17:00:00Z",
+    "officialMatchId": 39
+  },
+  {
+    "id": "m40",
+    "group": "J",
+    "team1": "Algeria",
+    "team2": "Jordan",
+    "date": "2026-06-23T03:00:00Z",
+    "officialMatchId": 40
+  },
+  {
+    "id": "m41",
+    "group": "K",
+    "team1": "Portugal",
+    "team2": "DR Congo",
+    "date": "2026-06-17T17:00:00Z",
+    "officialMatchId": 41
+  },
+  {
+    "id": "m42",
+    "group": "K",
+    "team1": "Uzbekistan",
+    "team2": "Colombia",
+    "date": "2026-06-18T02:00:00Z",
+    "officialMatchId": 42
+  },
+  {
+    "id": "m43",
+    "group": "K",
+    "team1": "Portugal",
+    "team2": "Uzbekistan",
+    "date": "2026-06-23T17:00:00Z",
+    "officialMatchId": 43
+  },
+  {
+    "id": "m44",
+    "group": "K",
+    "team1": "DR Congo",
+    "team2": "Colombia",
+    "date": "2026-06-24T02:00:00Z",
+    "officialMatchId": 44
+  },
+  {
+    "id": "m45",
+    "group": "L",
+    "team1": "England",
+    "team2": "Croatia",
+    "date": "2026-06-17T20:00:00Z",
+    "officialMatchId": 45
+  },
+  {
+    "id": "m46",
+    "group": "L",
+    "team1": "Ghana",
+    "team2": "Panama",
+    "date": "2026-06-17T23:00:00Z",
+    "officialMatchId": 46
+  },
+  {
+    "id": "m47",
+    "group": "L",
+    "team1": "England",
+    "team2": "Ghana",
+    "date": "2026-06-23T20:00:00Z",
+    "officialMatchId": 47
+  },
+  {
+    "id": "m48",
+    "group": "L",
+    "team1": "Croatia",
+    "team2": "Panama",
+    "date": "2026-06-23T23:00:00Z",
+    "officialMatchId": 48
+  },
+  {
+    "id": "m65",
+    "group": "A",
+    "team1": "Mexico",
+    "team2": "Czechia",
+    "date": "2026-06-25T01:00:00Z",
+    "officialMatchId": 49
+  },
+  {
+    "id": "m66",
+    "group": "A",
+    "team1": "South Africa",
+    "team2": "Korea Republic",
+    "date": "2026-06-25T01:00:00Z",
+    "officialMatchId": 50
+  },
+  {
+    "id": "m67",
+    "group": "B",
+    "team1": "Bosnia and Herzegovina",
+    "team2": "Qatar",
+    "date": "2026-06-24T19:00:00Z",
+    "officialMatchId": 51
+  },
+  {
+    "id": "m68",
+    "group": "B",
+    "team1": "Switzerland",
+    "team2": "Canada",
+    "date": "2026-06-24T19:00:00Z",
+    "officialMatchId": 52
+  },
+  {
+    "id": "m69",
+    "group": "C",
+    "team1": "Brazil",
+    "team2": "Scotland",
+    "date": "2026-06-24T22:00:00Z",
+    "officialMatchId": 53
+  },
+  {
+    "id": "m70",
+    "group": "C",
+    "team1": "Morocco",
+    "team2": "Haiti",
+    "date": "2026-06-24T22:00:00Z",
+    "officialMatchId": 54
+  },
+  {
+    "id": "m71",
+    "group": "D",
+    "team1": "USA",
+    "team2": "Turkey",
+    "date": "2026-06-26T02:00:00Z",
+    "officialMatchId": 55
+  },
+  {
+    "id": "m72",
+    "group": "D",
+    "team1": "Paraguay",
+    "team2": "Australia",
+    "date": "2026-06-26T02:00:00Z",
+    "officialMatchId": 56
+  },
+  {
+    "id": "m73",
+    "group": "E",
+    "team1": "Germany",
+    "team2": "Ecuador",
+    "date": "2026-06-25T20:00:00Z",
+    "officialMatchId": 57
+  },
+  {
+    "id": "m74",
+    "group": "E",
+    "team1": "Curacao",
+    "team2": "Cote d'Ivoire",
+    "date": "2026-06-25T20:00:00Z",
+    "officialMatchId": 58
+  },
+  {
+    "id": "m75",
+    "group": "F",
+    "team1": "Netherlands",
+    "team2": "Tunisia",
+    "date": "2026-06-25T23:00:00Z",
+    "officialMatchId": 59
+  },
+  {
+    "id": "m76",
+    "group": "F",
+    "team1": "Japan",
+    "team2": "Sweden",
+    "date": "2026-06-25T23:00:00Z",
+    "officialMatchId": 60
+  },
+  {
+    "id": "m77",
+    "group": "G",
+    "team1": "Belgium",
+    "team2": "New Zealand",
+    "date": "2026-06-27T03:00:00Z",
+    "officialMatchId": 61
+  },
+  {
+    "id": "m78",
+    "group": "G",
+    "team1": "Egypt",
+    "team2": "IR Iran",
+    "date": "2026-06-27T03:00:00Z",
+    "officialMatchId": 62
+  },
+  {
+    "id": "m79",
+    "group": "H",
+    "team1": "Spain",
+    "team2": "Uruguay",
+    "date": "2026-06-27T00:00:00Z",
+    "officialMatchId": 63
+  },
+  {
+    "id": "m80",
+    "group": "H",
+    "team1": "Cabo Verde",
+    "team2": "Saudi Arabia",
+    "date": "2026-06-27T00:00:00Z",
+    "officialMatchId": 64
+  },
+  {
+    "id": "m81",
+    "group": "I",
+    "team1": "France",
+    "team2": "Norway",
+    "date": "2026-06-26T19:00:00Z",
+    "officialMatchId": 65
+  },
+  {
+    "id": "m82",
+    "group": "I",
+    "team1": "Senegal",
+    "team2": "Iraq",
+    "date": "2026-06-26T19:00:00Z",
+    "officialMatchId": 66
+  },
+  {
+    "id": "m83",
+    "group": "J",
+    "team1": "Argentina",
+    "team2": "Jordan",
+    "date": "2026-06-28T02:00:00Z",
+    "officialMatchId": 67
+  },
+  {
+    "id": "m84",
+    "group": "J",
+    "team1": "Algeria",
+    "team2": "Austria",
+    "date": "2026-06-28T02:00:00Z",
+    "officialMatchId": 68
+  },
+  {
+    "id": "m85",
+    "group": "K",
+    "team1": "Portugal",
+    "team2": "Colombia",
+    "date": "2026-06-27T23:30:00Z",
+    "officialMatchId": 69
+  },
+  {
+    "id": "m86",
+    "group": "K",
+    "team1": "DR Congo",
+    "team2": "Uzbekistan",
+    "date": "2026-06-27T23:30:00Z",
+    "officialMatchId": 70
+  },
+  {
+    "id": "m87",
+    "group": "L",
+    "team1": "England",
+    "team2": "Panama",
+    "date": "2026-06-27T21:00:00Z",
+    "officialMatchId": 71
+  },
+  {
+    "id": "m88",
+    "group": "L",
+    "team1": "Croatia",
+    "team2": "Ghana",
+    "date": "2026-06-27T21:00:00Z",
+    "officialMatchId": 72
+  },
+  {
+    "id": "m89",
+    "group": "R32",
+    "team1": "2A",
+    "team2": "2B",
+    "date": "2026-06-28T19:00:00Z",
+    "officialMatchId": 73
+  },
+  {
+    "id": "m90",
+    "group": "R32",
+    "team1": "1E",
+    "team2": "B3(A/B/C/D/F)",
+    "date": "2026-06-29T20:30:00Z",
+    "officialMatchId": 74
+  },
+  {
+    "id": "m91",
+    "group": "R32",
+    "team1": "1F",
+    "team2": "2C",
+    "date": "2026-06-30T01:00:00Z",
+    "officialMatchId": 75
+  },
+  {
+    "id": "m92",
+    "group": "R32",
+    "team1": "1C",
+    "team2": "2F",
+    "date": "2026-06-29T17:00:00Z",
+    "officialMatchId": 76
+  },
+  {
+    "id": "m93",
+    "group": "R32",
+    "team1": "1I",
+    "team2": "B3(C/D/F/G/H)",
+    "date": "2026-06-30T21:00:00Z",
+    "officialMatchId": 77
+  },
+  {
+    "id": "m94",
+    "group": "R32",
+    "team1": "2E",
+    "team2": "2I",
+    "date": "2026-06-30T17:00:00Z",
+    "officialMatchId": 78
+  },
+  {
+    "id": "m95",
+    "group": "R32",
+    "team1": "1A",
+    "team2": "B3(C/E/F/H/I)",
+    "date": "2026-07-01T01:00:00Z",
+    "officialMatchId": 79
+  },
+  {
+    "id": "m96",
+    "group": "R32",
+    "team1": "1L",
+    "team2": "B3(E/H/I/J/K)",
+    "date": "2026-07-01T16:00:00Z",
+    "officialMatchId": 80
+  },
+  {
+    "id": "m97",
+    "group": "R32",
+    "team1": "1D",
+    "team2": "B3(B/E/F/I/J)",
+    "date": "2026-07-02T00:00:00Z",
+    "officialMatchId": 81
+  },
+  {
+    "id": "m98",
+    "group": "R32",
+    "team1": "1G",
+    "team2": "B3(A/E/H/I/J)",
+    "date": "2026-07-01T20:00:00Z",
+    "officialMatchId": 82
+  },
+  {
+    "id": "m99",
+    "group": "R32",
+    "team1": "2K",
+    "team2": "2L",
+    "date": "2026-07-02T23:00:00Z",
+    "officialMatchId": 83
+  },
+  {
+    "id": "m100",
+    "group": "R32",
+    "team1": "1H",
+    "team2": "2J",
+    "date": "2026-07-02T19:00:00Z",
+    "officialMatchId": 84
+  },
+  {
+    "id": "m101",
+    "group": "R32",
+    "team1": "1B",
+    "team2": "B3(E/F/G/I/J)",
+    "date": "2026-07-03T03:00:00Z",
+    "officialMatchId": 85
+  },
+  {
+    "id": "m102",
+    "group": "R32",
+    "team1": "2D",
+    "team2": "2G",
+    "date": "2026-07-03T18:00:00Z",
+    "officialMatchId": 88
+  },
+  {
+    "id": "m103",
+    "group": "R32",
+    "team1": "1J",
+    "team2": "2H",
+    "date": "2026-07-03T22:00:00Z",
+    "officialMatchId": 86
+  },
+  {
+    "id": "m104",
+    "group": "R32",
+    "team1": "1K",
+    "team2": "B3(D/E/I/J/L)",
+    "date": "2026-07-04T01:30:00Z",
+    "officialMatchId": 87
+  },
+  {
+    "id": "m105",
+    "group": "R16",
+    "team1": "W90",
+    "team2": "W93",
+    "date": "2026-07-04T21:00:00Z",
+    "officialMatchId": 89
+  },
+  {
+    "id": "m106",
+    "group": "R16",
+    "team1": "W89",
+    "team2": "W91",
+    "date": "2026-07-04T17:00:00Z",
+    "officialMatchId": 90
+  },
+  {
+    "id": "m107",
+    "group": "R16",
+    "team1": "W92",
+    "team2": "W94",
+    "date": "2026-07-05T20:00:00Z",
+    "officialMatchId": 91
+  },
+  {
+    "id": "m108",
+    "group": "R16",
+    "team1": "W95",
+    "team2": "W96",
+    "date": "2026-07-06T00:00:00Z",
+    "officialMatchId": 92
+  },
+  {
+    "id": "m109",
+    "group": "R16",
+    "team1": "W99",
+    "team2": "W100",
+    "date": "2026-07-06T19:00:00Z",
+    "officialMatchId": 93
+  },
+  {
+    "id": "m110",
+    "group": "R16",
+    "team1": "W97",
+    "team2": "W98",
+    "date": "2026-07-07T00:00:00Z",
+    "officialMatchId": 94
+  },
+  {
+    "id": "m111",
+    "group": "R16",
+    "team1": "W103",
+    "team2": "W102",
+    "date": "2026-07-07T16:00:00Z",
+    "officialMatchId": 95
+  },
+  {
+    "id": "m112",
+    "group": "R16",
+    "team1": "W101",
+    "team2": "W104",
+    "date": "2026-07-07T20:00:00Z",
+    "officialMatchId": 96
+  },
+  {
+    "id": "m113",
+    "group": "QF",
+    "team1": "W105",
+    "team2": "W106",
+    "date": "2026-07-09T20:00:00Z",
+    "officialMatchId": 97
+  },
+  {
+    "id": "m114",
+    "group": "QF",
+    "team1": "W109",
+    "team2": "W110",
+    "date": "2026-07-10T19:00:00Z",
+    "officialMatchId": 98
+  },
+  {
+    "id": "m115",
+    "group": "QF",
+    "team1": "W107",
+    "team2": "W108",
+    "date": "2026-07-11T21:00:00Z",
+    "officialMatchId": 99
+  },
+  {
+    "id": "m116",
+    "group": "QF",
+    "team1": "W111",
+    "team2": "W112",
+    "date": "2026-07-12T01:00:00Z",
+    "officialMatchId": 100
+  },
+  {
+    "id": "m117",
+    "group": "SF",
+    "team1": "W113",
+    "team2": "W114",
+    "date": "2026-07-14T19:00:00Z",
+    "officialMatchId": 101
+  },
+  {
+    "id": "m118",
+    "group": "SF",
+    "team1": "W115",
+    "team2": "W116",
+    "date": "2026-07-15T19:00:00Z",
+    "officialMatchId": 102
+  },
+  {
+    "id": "m119",
+    "group": "3RD",
+    "team1": "L117",
+    "team2": "L118",
+    "date": "2026-07-18T18:00:00Z",
+    "officialMatchId": 103
+  },
+  {
+    "id": "m120",
+    "group": "FIN",
+    "team1": "W117",
+    "team2": "W118",
+    "date": "2026-07-19T19:00:00Z",
+    "officialMatchId": 104
+  }
+]

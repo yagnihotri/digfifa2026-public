@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MOOZ FIFA 2026 — Prediction League</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#07080f" id="theme-color-meta">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MOOZ FIFA">
+<link rel="apple-touch-icon" href="/icon.svg">
+<script>if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- ═══════════════ LOGIN SCREEN ═══════════════ -->
+<div id="screen-login">
+  <div class="login-box">
+    <span class="login-trophy">🏆</span>
+    <div class="login-title">MOOZ FIFA</div>
+    <div class="login-sub">2026 Prediction League</div>
+    <p class="login-desc">Sign in to join the prediction pool and compete with friends.</p>
+    <div class="login-divider"></div>
+    <button class="btn btn-google" onclick="signInWithGoogle()" style="width:100%;justify-content:center;font-size:var(--font-md);padding:15px">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      Continue with Google
+    </button>
+    <div class="login-or"><span>or</span></div>
+    <div id="login-err" class="error-box" style="display:none;margin-bottom:10px;text-align:left"></div>
+    <input type="email" id="login-email" class="login-input" placeholder="Email address" autocomplete="email">
+    <input type="password" id="login-password" class="login-input" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')signInWithEmail()">
+    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:4px" onclick="signInWithEmail()">Sign In with Email</button>
+    <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px" onclick="createEmailAccount()">Create Account</button>
+    <button class="login-forgot" onclick="resetPassword()">Forgot password?</button>
+    <div style="margin-top:18px"><button class="btn btn-ghost theme-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button></div>
+  </div>
+</div>
+
+<!-- ═══════════════ REGISTER SCREEN ═══════════════ -->
+<div id="screen-register" style="display:none">
+  <div class="register-box">
+    <div class="register-title">JOIN THE POOL</div>
+    <div class="register-sub">Welcome! Set up your player profile to start making predictions.</div>
+    <div class="error-box" id="reg-error"></div>
+    <div class="field">
+      <label>Display Name</label>
+      <input type="text" id="reg-name" placeholder="Your nickname (e.g. Amit)" maxlength="30">
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input type="text" id="reg-email-display" readonly style="opacity:.6;cursor:not-allowed">
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="registerPlayer()">
+      ⚽ Join the Prediction League
+    </button>
+    <button class="btn btn-ghost btn-sm" style="width:100%;justify-content:center;margin-top:10px" onclick="signOut()">
+      Sign out
+    </button>
+    <div style="margin-top:16px;text-align:center"><button class="btn btn-ghost theme-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button></div>
+  </div>
+</div>
+
+<!-- ═══════════════ MAIN APP ═══════════════ -->
+<div id="screen-app" style="display:none">
+  <header class="hdr">
+    <div class="logo">MOOZ <em>FIFA</em> <span style="color:var(--accent)">2026</span></div>
+    <div class="hdr-right">
+      <div class="user-chip" id="user-chip">
+        <span class="hdr-rank" id="hdr-rank"></span>
+        <span class="hdr-points" id="hdr-points">– PTS</span>
+        <div class="avatar" id="hdr-avatar"></div>
+        <span class="user-name" id="hdr-name" style="display:none"></span>
+        <span class="badge" id="hdr-admin-badge" style="display:none">ADMIN</span>
+      </div>
+      <button class="btn btn-ghost theme-btn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+      <button class="btn btn-ghost btn-sm" onclick="signOut()" title="Sign out"><span class="signout-icon">🚪</span><span class="signout-label">Sign out</span></button>
+    </div>
+  </header>
+
+  <!-- DASHBOARD PAGE -->
+  <div id="page-dashboard" class="page">
+    <div id="dashboard-content">
+      <div class="loading"><div class="spinner"></div><div class="loading-text">Calculating your rank…</div></div>
+    </div>
+  </div>
+
+  <!-- PREDICTIONS PAGE -->
+  <div id="page-predictions" class="page">
+    <div id="missing-picks-banner" class="missing-picks-banner" style="display:none"></div>
+    <div class="dig-group-rail" id="group-rail"></div>
+    <div class="dig-matches-list" id="matches-list">
+      <div class="loading"><div class="spinner"></div><div class="loading-text">Loading matches…</div></div>
+    </div>
+  </div>
+
+  <!-- BRACKET PAGE -->
+  <div id="page-bracket" class="page">
+    <div class="section-head-row" style="justify-content:flex-end">
+      <button class="btn btn-ghost btn-sm" onclick="refreshBracket()" title="Reload bracket picks">↻ Refresh</button>
+    </div>
+    <div id="bracket-content" style="margin-top:12px">
+      <div class="loading"><div class="spinner"></div><div class="loading-text">Loading bracket…</div></div>
+    </div>
+  </div>
+
+  <!-- STANDINGS PAGE -->
+  <div id="page-standings" class="page">
+    <div class="section-head-row" style="justify-content:flex-end">
+      <button class="btn btn-ghost btn-sm" onclick="refreshStandings()" title="Reload all picks">↻ Refresh</button>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="card-body" style="padding:0">
+        <div id="standings-content"><div class="loading"><div class="spinner"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PICKS PAGE -->
+  <div id="page-picks" class="page">
+    <div class="section-head-row" style="justify-content:flex-end">
+      <button class="btn btn-ghost btn-sm" onclick="loadPicksForce()" title="Reload all picks">↻ Refresh</button>
+    </div>
+    <div id="picks-content" style="margin-top:16px"><div class="loading"><div class="spinner"></div></div></div>
+  </div>
+
+  <!-- ADMIN PAGE -->
+  <div id="page-admin" class="page" style="display:none">
+    <div class="section-title">ADMIN PANEL</div>
+    <p class="section-sub">Manage results, re-open predictions, and oversee the pool.</p>
+    <div class="admin-section">
+      <div class="section-head-row">
+        <div class="admin-section-title">📋 MATCH RESULTS</div>
+        <button class="btn btn-secondary btn-sm" id="manual-sync-btn" onclick="runManualSync()" title="Fetch the latest finished scores from the live API now">🔄 Sync scores now</button>
+      </div>
+      <p class="text-muted text-sm" style="margin-bottom:12px">Enter and manage match results manually. For drawn knockout matches, also enter the penalty shootout score.</p>
+      <div id="admin-results-list"><div class="loading"><div class="spinner"></div></div></div>
+    </div>
+    <div class="admin-section">
+      <div class="admin-section-title">🧩 BRACKET LEAGUE CONFIG</div>
+      <p class="text-muted text-sm" style="margin-bottom:8px">The bracket lock config (meta/bracketConfig) is synced automatically from the match schedule whenever this panel opens. Bracket saves are blocked until it exists.</p>
+      <div id="admin-bracket-config-status" class="text-muted text-sm">Checking…</div>
+    </div>
+    <div class="admin-section">
+      <div class="admin-section-title">🧩 EDIT A PLAYER'S BRACKET</div>
+      <p class="text-muted text-sm" style="margin-bottom:12px">Fill in or fix a player's knockout bracket (e.g. someone who didn't submit before lock). Opens the bracket builder acting as that player — your picks save to their bracket.</p>
+      <div class="card card-body" style="padding:20px">
+        <div class="field" style="margin-bottom:14px">
+          <label>Player</label>
+          <select id="admin-bracket-player"><option value="">Select player…</option></select>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="adminEditBracket()">✏️ Edit this player's bracket</button>
+      </div>
+    </div>
+    <div class="admin-section">
+      <div class="admin-section-title">🏆 WHO ADVANCES OVERRIDE</div>
+      <p class="text-muted text-sm" style="margin-bottom:16px">Manually set which team advances for a knockout match — takes priority over the score/penalty-derived result. Use this if the auto-derived winner is wrong, or can't be determined (e.g. incomplete penalty shootout data).</p>
+      <div class="card card-body" style="padding:20px">
+        <div class="field" style="margin-bottom:14px">
+          <label>Knockout match</label>
+          <select id="admin-adv-match" onchange="onAdminAdvMatchChange()"><option value="">Select knockout match…</option></select>
+        </div>
+        <div id="admin-adv-teams" style="display:none">
+          <label style="display:block;font-size:var(--font-2xs);font-weight:600;color:var(--text2);letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px">Who advances?</label>
+          <div class="dig-adv-btns" id="admin-adv-btns"></div>
+          <div id="admin-adv-status" class="text-muted text-sm" style="margin-top:10px"></div>
+          <button class="btn btn-ghost btn-sm" style="margin-top:10px" id="admin-adv-clear-btn" onclick="clearAdvancingOverride()">Clear override (use auto-derived result)</button>
+        </div>
+      </div>
+    </div>
+    <div class="admin-section">
+      <div class="admin-section-title">🔓 RE-OPEN PREDICTIONS</div>
+      <p class="text-muted text-sm" style="margin-bottom:16px">Allow a specific player to edit their prediction for a locked match. The override is used up the first time they save.</p>
+      <div class="card card-body" style="padding:20px">
+        <div class="field-row">
+          <div class="field" style="margin-bottom:0">
+            <label>Player</label>
+            <select id="admin-override-player"><option value="">Select player…</option></select>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label>Match</label>
+            <select id="admin-override-match"><option value="">Select match…</option></select>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm" style="margin-top:14px" onclick="grantOverride()">🔓 Re-open for this player</button>
+      </div>
+      <div class="admin-section-title" style="margin-top:24px;font-size:var(--font-md)">Active Overrides</div>
+      <div id="admin-overrides-list"></div>
+    </div>
+    <div class="admin-section">
+      <div class="admin-section-title">👥 REGISTERED PLAYERS</div>
+      <div id="admin-players-list"><div class="loading"><div class="spinner"></div></div></div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="dig-bottom-nav" aria-label="Primary">
+    <button class="dig-tab" id="tab-dashboard" onclick="showPage('dashboard')" aria-label="Dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      Dashboard
+    </button>
+    <button class="dig-tab" id="tab-predictions" onclick="showPage('predictions')" aria-label="Predict">
+      <span class="dig-tab-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l4-4 4 4 8-8"/><path d="M14 6h6v6"/></svg>
+        <span class="dig-tab-badge" id="predict-badge" style="display:none"></span>
+      </span>
+      Predict
+    </button>
+    <button class="dig-tab" id="tab-standings" onclick="showPage('standings')" aria-label="Table">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5.5L20 8l-4 4 1 6-5-3-5 3 1-6L4 8l5.5-.5L12 2z"/></svg>
+      Table
+    </button>
+    <button class="dig-tab" id="tab-picks" onclick="showPage('picks')" aria-label="Picks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M10 4v16"/></svg>
+      Picks
+    </button>
+    <button class="dig-tab" id="tab-bracket" onclick="showPage('bracket')" aria-label="Bracket">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h5v5H3zM3 15h5v5H3zM16 9.5h5v5h-5z"/><path d="M8 6.5h4v11H8M12 12h4"/></svg>
+      Bracket
+    </button>
+    <button class="dig-tab" id="tab-admin" onclick="showPage('admin')" style="display:none" aria-label="Admin">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M5 19l2-2"/></svg>
+      Admin
+    </button>
+  </nav>
+  <div style="height:80px"></div>
+</div>
+
+<!-- Match brief bottom sheet -->
+<div id="match-brief-overlay" onclick="if(event.target===this)closeBrief()">
+  <div id="match-brief-panel">
+    <div class="brief-handle"></div>
+    <div class="brief-teams-header" id="brief-teams-header"></div>
+    <div class="brief-globe-wrap" id="brief-globe-wrap"></div>
+    <div class="brief-prob-label">WIN PROBABILITY</div>
+    <div class="brief-prob-bar" id="brief-prob-bar"></div>
+    <div class="brief-prob-legend">
+      <span id="brief-leg-home"></span>
+      <span id="brief-leg-draw"></span>
+      <span id="brief-leg-away"></span>
+    </div>
+  </div>
+</div>
+
+<!-- Points breakdown sheet -->
+<div id="breakdown-overlay" class="modal-overlay" onclick="if(event.target===this)closeBreakdown()">
+  <div class="modal-panel">
+    <div class="modal-title">HOW THIS WAS SCORED</div>
+    <div id="breakdown-body"></div>
+    <button class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:16px" onclick="closeBreakdown()">Close</button>
+  </div>
+</div>
+
+<!-- Player bracket viewer sheet -->
+<div id="bracket-view-overlay" class="modal-overlay" onclick="if(event.target===this)closePlayerBracket()">
+  <div class="modal-panel">
+    <div class="modal-title" id="bracket-view-title">BRACKET</div>
+    <div id="bracket-view-body"></div>
+    <button class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:16px" onclick="closePlayerBracket()">Close</button>
+  </div>
+</div>
+
+<!-- Rank history sheet -->
+<div id="rankhist-overlay" class="modal-overlay" onclick="if(event.target===this)closeRankHistory()">
+  <div class="modal-panel">
+    <div class="modal-title" id="rankhist-title">RANK OVER TIME</div>
+    <div id="rankhist-body"></div>
+    <button class="btn btn-secondary" style="width:100%;justify-content:center;margin-top:16px" onclick="closeRankHistory()">Close</button>
+  </div>
+</div>
+
+<!-- Versus SME Mooz chat — full-screen page (back button / browser back closes it) -->
+<div id="dig-chat-overlay" class="dig-chat-screen">
+  <header class="dig-chat-head">
+    <button type="button" class="dig-chat-back" onclick="closeVersusChat()" aria-label="Back">←</button>
+    <div class="dig-chat-head-title" id="dig-chat-title">SME MOOZ</div>
+  </header>
+  <div id="dig-chat-messages" class="dig-chat-messages"></div>
+  <form class="dig-chat-inputrow" onsubmit="sendVersusChat(event)">
+    <input id="dig-chat-input" class="dig-chat-input" maxlength="1000" autocomplete="off"
+           placeholder="e.g. What do I need to catch them?">
+    <button id="dig-chat-send" type="submit" class="btn btn-primary btn-sm">Send</button>
+  </form>
+  <div id="dig-chat-quota" class="dig-chat-quota"></div>
+</div>
+
+<!-- Confirm dialog -->
+<div id="confirm-overlay" class="modal-overlay" onclick="if(event.target===this)confirmAnswer(false)">
+  <div class="modal-panel modal-confirm">
+    <div class="modal-title">ARE YOU SURE?</div>
+    <p id="confirm-msg" class="confirm-msg"></p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" onclick="confirmAnswer(false)">Cancel</button>
+      <button class="btn btn-danger" id="confirm-ok" onclick="confirmAnswer(true)">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Theme toggle (runs before module so toggleTheme is available immediately) -->
+<script>
+(function() {
+  const isLight = document.documentElement.classList.contains('light');
+  document.querySelectorAll('.theme-btn').forEach(b => b.textContent = isLight ? '🌙' : '☀️');
+})();
+window.toggleTheme = function() {
+  const isLight = document.documentElement.classList.toggle('light');
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  document.querySelectorAll('.theme-btn').forEach(b => b.textContent = isLight ? '🌙' : '☀️');
+  document.getElementById('theme-color-meta').content = isLight ? '#f4f5fb' : '#07080f';
+};
+</script>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
